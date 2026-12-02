@@ -28,6 +28,9 @@ namespace MohawkGame2D
             // DISPLAY ENEMIES KILLED
             Text.Size = 20;
             Text.Draw("Enemies Killed: " + EnemyManager.enemiesKilled, new Vector2(20, 55));
+
+            // DISPLAY ENEMIES REMAINING
+            Text.Draw("Enemies Remaining: " + EnemyManager.enemiesRemaining, new Vector2(20, 80));
         }
     }
 }
