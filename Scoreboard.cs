@@ -7,10 +7,14 @@ namespace MohawkGame2D
     {
         public static void DrawScoreboard()
         {
+            // Get the player's vertical world position
+            float playerY = WorldPositionManager.playerWorldPosition.Y;
+
+            // Display the player's position
             Text.Color = Color.White;
             Text.Size = 25;
 
-            Text.Draw("Score: 0", new Vector2(20, 20));
+            Text.Draw("Score: " + playerY, new Vector2(20, 20));
         }
     }
 }
