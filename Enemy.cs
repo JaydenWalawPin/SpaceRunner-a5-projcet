@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
+using System.Reflection.Emit;
+using System.Text;
+
+namespace MohawkGame2D
+{
+    internal class Enemy
+    {
+        // SETTINGS
+        public float RADIUS = 25;
+        public int MAX_HEALTH = 1000;
+        public float MAX_SPEED = 100;
+        public float TURN_SPEED = 1;
+        public float ACCELERATION_SPEED = 1;
+        public float FIRERATE = 4; // SECONDS
+        public float TURRET_SPEED = 2;
+        public float TURN_TOLERANCE = 5; // DEGREES
+        public float RANGE = 200; // UNITS
+
+        // VARIABLES
+        public int health = 1000;
+        public float speed = 0;
+        public float firerate = 0;
+        public float turretRotation = 0;
+        public Vector2 worldPosition = Vector2.Zero;
+        public Vector2 screenPosition = Vector2.Zero;
+        public float rotation = 0;
+
+        // STATES
+        public bool alive = true;
+
+        // DRAW SPRITE
+        public void DrawEnemy()
+        {
+            Graphics.Rotation = rotation;
+            Graphics.Tint = Color.White;
+
+            // BODY
+            Graphics.DrawSubset(
+              SpriteManager.testSpriteSheet,
+              worldPosition,
+              SpriteManager.enemySpaceshipPos,
+              SpriteManager.enemySpaceshipSize,
+              SpriteManager.enemySpaceshipRotation
+             );
+
+            // TURRET
+            Graphics.Rotation = 0f;
+
+            Graphics.DrawSubset(
+              SpriteManager.testSpriteSheet,
+              worldPosition,
+              SpriteManager.enemyTurretPos,
+              SpriteManager.enemyTurretSize,
+              SpriteManager.enemyTurretRotation
+             );
+        }
+
+        // SETUP
+        public void New(Vector2 spawnPosition)
+        {
+            screenPosition = spawnPosition;
+        }
+
+        // UPDATE
+        public void Update()
+        {
+            DrawEnemy();
+
+            // DESTROY ENEMY SPACESHIP
+            if (health <= 0)
+            {
+                alive = false;
+            }
+
+            // ROTATION
+            float angleToTarget = GetTargetAngle();
+
+            float difference = (angleToTarget - rotation + 540f) % 360f - 180f;
+            if (MathF.Abs(difference) > TURN_TOLERANCE)
+            {
+                rotation -= MathF.Sign(difference) * TURN_SPEED * speed/MAX_SPEED;
+            }
+            Console.WriteLine($"Angle to Target: {angleToTarget} degrees");
+
+            // SPEED
+            float distanceToTarget = GetDistanceToTarget();
+            if (distanceToTarget > RANGE)
+            {
+                speed += ACCELERATION_SPEED;
+            }
+            else
+            {
+                speed -= ACCELERATION_SPEED;
+            }
+            speed = Math.Clamp(speed, 0, MAX_SPEED);
+
+            Console.WriteLine($"Speed: {speed}");
+            Console.WriteLine($"Distance to Target: {distanceToTarget}");
+        }
+
+        // GET ANGLE TO THE PLAYER'S POSITION
+        public float GetTargetAngle()
+        {
+            // DEBUG //
+            //Text.Draw($"Enemy World Position: {Math.Round(worldPosition.X)}, {Math.Round(worldPosition.Y)}", new Vector2(10, 115));
+            //Text.Draw($"Enemy Screen Position: {Math.Round(screenPosition.X)}, {Math.Round(screenPosition.Y)}", new Vector2(10, 130));
+            //Text.Draw($"Enemy Rotation: {rotation}", new Vector2(10, 70));
+            //Text.Draw($"Enemy Speed: {speed}", new Vector2(10, 85));
+            //Text.Draw($"Distance to Player: {Math.Round(GetDistanceToTarget())}", new Vector2(10, 100));
+            //////////
+
+            float distanceX = worldPosition.X - PlayerController.PLAYER_CENTER.X;
+            float distanceY = worldPosition.Y - PlayerController.PLAYER_CENTER.Y;
+            float radians = MathF.Atan2(distanceX, -distanceY);
+            float degrees = radians * (180f / MathF.PI);
+            return (degrees + 360f) % 360f;
+        }
+
+        // GET DISTANCE TO TARGET
+        public float GetDistanceToTarget()
+        {
+            float distance = Vector2.Distance(worldPosition, WorldPositionManager.playerScreenPosition);
+            return distance;
+        }
+
+
+    }
+}
