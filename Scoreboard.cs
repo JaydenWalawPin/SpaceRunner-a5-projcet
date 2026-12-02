@@ -24,6 +24,10 @@ namespace MohawkGame2D
             Text.Color = Color.White;
             Text.Size = 25;
             Text.Draw("Score: " + highestScore.ToString("N0"), new Vector2(20, 20));
+
+            // DISPLAY ENEMIES KILLED
+            Text.Size = 20;
+            Text.Draw("Enemies Killed: " + EnemyManager.enemiesKilled, new Vector2(20, 55));
         }
     }
 }
