@@ -23,7 +23,7 @@ namespace MohawkGame2D
             // DISPLAY SCORE
             Text.Color = Color.White;
             Text.Size = 25;
-            Text.Draw("Score: " + highestScore, new Vector2(20, 20));
+            Text.Draw("Score: " + highestScore.ToString("N0"), new Vector2(20, 20));
         }
     }
 }
