@@ -48,6 +48,7 @@ namespace MohawkGame2D
             Draw.SetFillColor(255, 255, 0);
             Vector2 object2Position = new Vector2(PlayerController.PLAYER_CENTER.X, PlayerController.PLAYER_CENTER.Y);
             Draw.Circle(WorldPositionManager.GetWorldPosition(object2Position), 20);
+
         }
     }
 

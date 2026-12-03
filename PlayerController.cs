@@ -28,6 +28,19 @@ namespace MohawkGame2D
         public static float playerSpeed = 0;
         public static float playerRotation = 0;
         public static Vector2 playerDirection = Vector2.Zero;
+        private static readonly List<Pellet> pellets = new List<Pellet>();
+
+        private sealed class Pellet
+        {
+            public Vector2 position;
+            public Vector2 velocity;
+
+            public Pellet(Vector2 position, Vector2 velocity)
+            {
+                this.position = position;
+                this.velocity = velocity;
+            }
+        }
         //
 
         // DRAW PLAYER'S SPRITE
@@ -70,6 +83,31 @@ namespace MohawkGame2D
 
             // SPRITE
             DrawPlayer();
+
+            // SHOOTING
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+            {
+                float radians = turretRotation * (MathF.PI / 180f);
+                Vector2 direction = new Vector2(MathF.Sin(radians), -MathF.Cos(radians));
+                pellets.Add(new Pellet(
+                    PLAYER_CENTER + direction * 45f,
+                    direction * 400f));
+            }
+
+            for (int i = pellets.Count - 1; i >= 0; i--)
+            {
+                Pellet pellet = pellets[i];
+                pellet.position += pellet.velocity * Time.DeltaTime;
+
+                Draw.SetFillColor(255, 220, 0);
+                Draw.Circle(pellet.position, 5);
+
+                if (pellet.position.X < -10 || pellet.position.X > Window.Width + 10 ||
+                    pellet.position.Y < -10 || pellet.position.Y > Window.Height + 10)
+                {
+                    pellets.RemoveAt(i);
+                }
+            }
 
             // CONTROLS
 
