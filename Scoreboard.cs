@@ -20,17 +20,24 @@ namespace MohawkGame2D
                 highestScore = score;
             }
 
-            // DISPLAY SCORE
+            // DISPLAY SCOREBOARD
+            DrawScoreText("Score: " + highestScore.ToString("N0"), 30, new Vector2(20, 20));
+
+            DrawScoreText("Enemies Killed: " + EnemyManager.enemiesKilled, 20, new Vector2(20, 65));
+
+            DrawScoreText("Enemies Remaining: " + EnemyManager.enemiesRemaining, 20, new Vector2(20, 95));
+        }
+
+        // DRAW TEXT WITH SHADOW
+        static void DrawScoreText(string text, int size, Vector2 position)
+        {
+            Text.Size = size;
+
+            Text.Color = Color.Black;
+            Text.Draw(text, position + new Vector2(2, 2));
+
             Text.Color = Color.White;
-            Text.Size = 25;
-            Text.Draw("Score: " + highestScore.ToString("N0"), new Vector2(20, 20));
-
-            // DISPLAY ENEMIES KILLED
-            Text.Size = 20;
-            Text.Draw("Enemies Killed: " + EnemyManager.enemiesKilled, new Vector2(20, 55));
-
-            // DISPLAY ENEMIES REMAINING
-            Text.Draw("Enemies Remaining: " + EnemyManager.enemiesRemaining, new Vector2(20, 80));
+            Text.Draw(text, position);
         }
     }
 }
