@@ -14,12 +14,12 @@ namespace MohawkGame2D
         public float RADIUS = 25;
         public int MAX_HEALTH = 1000;
         public float MAX_SPEED = 100;
-        public float TURN_SPEED = 1;
-        public float ACCELERATION_SPEED = 1;
-        public float FIRERATE = 4; // SECONDS
-        public float TURRET_SPEED = 2;
-        public float TURN_TOLERANCE = 5; // DEGREES
-        public float RANGE = 200; // UNITS
+        public float TURN_SPEED = 1f;
+        public float ACCELERATION_SPEED = 0.8f;
+        public float FIRERATE = 5f; // SECONDS
+        public float TURRET_SPEED = 2f;
+        public float TURN_TOLERANCE = 5f; // DEGREES
+        public float RANGE = 200f; // UNITS
 
         // VARIABLES
         public int health = 1000;
@@ -27,7 +27,6 @@ namespace MohawkGame2D
         public float firerate = 0;
         public float turretRotation = 0;
         public Vector2 worldPosition = Vector2.Zero;
-        public Vector2 screenPosition = Vector2.Zero;
         public float rotation = 0;
 
         // STATES
@@ -36,13 +35,14 @@ namespace MohawkGame2D
         // DRAW SPRITE
         public void DrawEnemy()
         {
+            Vector2 drawPosition = WorldPositionManager.GetScreenPosition(worldPosition);
             Graphics.Rotation = rotation;
             Graphics.Tint = Color.White;
 
             // BODY
             Graphics.DrawSubset(
               SpriteManager.testSpriteSheet,
-              worldPosition,
+              drawPosition,
               SpriteManager.enemySpaceshipPos,
               SpriteManager.enemySpaceshipSize,
               SpriteManager.enemySpaceshipRotation
@@ -53,7 +53,7 @@ namespace MohawkGame2D
 
             Graphics.DrawSubset(
               SpriteManager.testSpriteSheet,
-              worldPosition,
+              drawPosition,
               SpriteManager.enemyTurretPos,
               SpriteManager.enemyTurretSize,
               SpriteManager.enemyTurretRotation
@@ -61,9 +61,9 @@ namespace MohawkGame2D
         }
 
         // SETUP
-        public void New(Vector2 spawnPosition)
+        public void New(Vector2 spawnWorldPosition)
         {
-            screenPosition = spawnPosition;
+            worldPosition = spawnWorldPosition;
         }
 
         // UPDATE
@@ -85,7 +85,6 @@ namespace MohawkGame2D
             {
                 rotation -= MathF.Sign(difference) * TURN_SPEED * speed/MAX_SPEED;
             }
-            Console.WriteLine($"Angle to Target: {angleToTarget} degrees");
 
             // SPEED
             float distanceToTarget = GetDistanceToTarget();
@@ -99,8 +98,14 @@ namespace MohawkGame2D
             }
             speed = Math.Clamp(speed, 0, MAX_SPEED);
 
-            Console.WriteLine($"Speed: {speed}");
-            Console.WriteLine($"Distance to Target: {distanceToTarget}");
+            // COMBAT
+            firerate += Time.DeltaTime;
+            if (firerate >= FIRERATE) //  && distanceToTarget <= RANGE
+            {
+                firerate = 0;
+                LaserManager.SpawnLaser(worldPosition, WorldPositionManager.playerWorldPosition, "enemy");
+            }
+
         }
 
         // GET ANGLE TO THE PLAYER'S POSITION
@@ -108,14 +113,13 @@ namespace MohawkGame2D
         {
             // DEBUG //
             //Text.Draw($"Enemy World Position: {Math.Round(worldPosition.X)}, {Math.Round(worldPosition.Y)}", new Vector2(10, 115));
-            //Text.Draw($"Enemy Screen Position: {Math.Round(screenPosition.X)}, {Math.Round(screenPosition.Y)}", new Vector2(10, 130));
             //Text.Draw($"Enemy Rotation: {rotation}", new Vector2(10, 70));
             //Text.Draw($"Enemy Speed: {speed}", new Vector2(10, 85));
             //Text.Draw($"Distance to Player: {Math.Round(GetDistanceToTarget())}", new Vector2(10, 100));
             //////////
 
-            float distanceX = worldPosition.X - PlayerController.PLAYER_CENTER.X;
-            float distanceY = worldPosition.Y - PlayerController.PLAYER_CENTER.Y;
+            float distanceX = worldPosition.X - WorldPositionManager.playerWorldPosition.X;
+            float distanceY = worldPosition.Y - WorldPositionManager.playerWorldPosition.Y;
             float radians = MathF.Atan2(distanceX, -distanceY);
             float degrees = radians * (180f / MathF.PI);
             return (degrees + 360f) % 360f;
@@ -124,10 +128,9 @@ namespace MohawkGame2D
         // GET DISTANCE TO TARGET
         public float GetDistanceToTarget()
         {
-            float distance = Vector2.Distance(worldPosition, WorldPositionManager.playerScreenPosition);
+            float distance = Vector2.Distance(worldPosition, WorldPositionManager.playerWorldPosition);
             return distance;
         }
-
 
     }
 }

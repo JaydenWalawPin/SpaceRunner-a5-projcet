@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Linq;
+using System.Net.Http.Headers;
 using System.Numerics;
 using System.Text;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace MohawkGame2D
 {
@@ -20,9 +22,9 @@ namespace MohawkGame2D
             float radians = PlayerController.playerRotation * (MathF.PI / 180f);
 
             Vector2 velocity = new Vector2(
-                -MathF.Sin(radians) * PlayerController.playerSpeed,
-                MathF.Cos(radians) * PlayerController.playerSpeed
-            );
+                MathF.Sin(radians) * PlayerController.playerSpeed,
+                -MathF.Cos(radians) * PlayerController.playerSpeed
+            );  
             playerWorldPosition += velocity * Time.DeltaTime;
 
             // ENEMY POSITION UPDATE
@@ -34,17 +36,24 @@ namespace MohawkGame2D
                     MathF.Sin(enemyRadians) * enemy.speed,
                     -MathF.Cos(enemyRadians) * enemy.speed
                 );
-                enemy.screenPosition += enemyVelocity * Time.DeltaTime;
-                enemy.worldPosition = GetWorldPosition(enemy.screenPosition);
+                enemy.worldPosition += enemyVelocity * Time.DeltaTime;
+            }
+
+            // PROJECTILE POSITION UPDATE
+            foreach (Laser laser in LaserManager.lasers.ToList())
+            {
+                laser.worldPosition += laser.direction * laser.SPEED * Time.DeltaTime;
             }
 
             // // DEBUG // //
-            //Text.Color = Color.Green;
-            //Text.Size = 15;
-            //Text.Draw($"Player World Position: {Math.Round(playerWorldPosition.X)}, {Math.Round(playerWorldPosition.Y)}", new Vector2(10, 10));
-            //Text.Draw($"Player Rotation: {PlayerController.playerRotation}", new Vector2(10, 25));
-            //Text.Draw($"Player Speed: {PlayerController.playerSpeed}", new Vector2(10, 40));
-            //Text.Draw($"Player Screen Position: {PlayerController.PLAYER_CENTER}", new Vector2(10, 55));
+            Text.Color = Color.Green;
+            Text.Size = 15;
+            Text.Draw($"Player World Position: {Math.Round(playerWorldPosition.X)}, {Math.Round(playerWorldPosition.Y)}", new Vector2(10, 10));
+            Text.Draw($"Player Rotation: {PlayerController.playerRotation}", new Vector2(10, 25));
+            Text.Draw($"Player Speed: {PlayerController.playerSpeed}", new Vector2(10, 40));
+            Text.Draw($"Player Screen Position: {PlayerController.PLAYER_CENTER}", new Vector2(10, 55));
+            Text.Draw($"Player Health: {PlayerController.health}", new Vector2(10, 70));
+
         }
 
         //--------------------//
@@ -54,7 +63,7 @@ namespace MohawkGame2D
         // Screen -> World
         public static Vector2 GetWorldPosition(Vector2 screenPosition)
         {
-            return playerWorldPosition + (Vector2.Zero + screenPosition);
+            return playerWorldPosition + (screenPosition - PlayerController.PLAYER_CENTER);
             //screenPosition - (Window.Size / 2f) + playerWorldPosition; //
         }
 
@@ -64,5 +73,6 @@ namespace MohawkGame2D
             return PlayerController.PLAYER_CENTER + (worldPosition - playerWorldPosition);
             //worldPosition - playerWorldPosition + (Window.Size / 2f); //
         }
-    }
+
+}   
 }

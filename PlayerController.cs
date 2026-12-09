@@ -14,8 +14,8 @@ namespace MohawkGame2D
         public static Vector2 PLAYER_CENTER = WINDOW_CENTER + new Vector2(0, Window.Height / 8);
 
         // SETTINGS
-        public const float RADIUS = 25;
-        public const float MAX_SPEED = 75;
+        public const float RADIUS = 40;
+        public const float MAX_SPEED = 200;
         public const float TURN_SPEED = 1;
         public const float ACCELERATION_SPEED = 1;
         public static int MAX_HEALTH = 100;

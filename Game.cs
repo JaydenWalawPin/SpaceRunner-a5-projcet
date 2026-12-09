@@ -34,20 +34,31 @@ namespace MohawkGame2D
             EnemyManager.Update();
             PlayerController.Update();
             WorldPositionManager.Update();
+            LaserManager.Update();
+            SpriteManager.Update();
 
             //////////////
             // EAXMPLES //
             //////////////
             Draw.SetFillColor(255, 0, 0);
             Vector2 objectPosition = new Vector2(300, 300);
-            Draw.Circle(WorldPositionManager.GetWorldPosition(objectPosition), 20);
+            Draw.Circle(WorldPositionManager.GetScreenPosition(objectPosition), 20);
 
             Draw.SetFillColor(255, 0, 255);
-            Draw.Circle(WorldPositionManager.GetWorldPosition(Vector2.Zero), 20);
+            Draw.Circle(WorldPositionManager.GetScreenPosition(Vector2.Zero), 20);
 
             Draw.SetFillColor(255, 255, 0);
             Vector2 object2Position = new Vector2(PlayerController.PLAYER_CENTER.X, PlayerController.PLAYER_CENTER.Y);
-            Draw.Circle(WorldPositionManager.GetWorldPosition(object2Position), 20);
+            Draw.Circle(WorldPositionManager.GetScreenPosition(object2Position), 20);
+
+            Graphics.Rotation = 0;
+            Graphics.DrawSubset(
+              SpriteManager.testSpriteSheet,
+              WorldPositionManager.GetScreenPosition(object2Position),
+              SpriteManager.asteroidPos,
+              SpriteManager.asteroidSize,
+              SpriteManager.asteroidRotation
+             );
         }
     }
 
