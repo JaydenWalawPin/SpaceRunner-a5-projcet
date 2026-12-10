@@ -29,11 +29,11 @@ public class Asteroid
 
         // Asteroid (currently a turret because no sprite)
         Graphics.DrawSubset(
-          SpriteManager.testSpriteSheet,
+          SpriteManager.asteroids,
           worldPosition,
-          SpriteManager.playerTurretPos,
-          SpriteManager.playerTurretSize,
-          SpriteManager.playerTurretRotation
+          SpriteManager.asteroidPos,
+          SpriteManager.asteroidSize,
+          SpriteManager.asteroidRotation
          );
     }
 
