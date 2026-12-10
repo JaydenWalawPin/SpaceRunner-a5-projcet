@@ -49,8 +49,15 @@ namespace MohawkGame2D
              // ABILITY
             DrawBar(
                 4,
-                new Color (251, 182, 65),
+                new Color (251, 182, 65, 200),
                 1 - (PlayerController.abilityDelay / PlayerController.ABILITY_TIME)
+                );
+
+            // WARP
+            DrawBar(
+                5,
+                new Color(153, 37, 24, 200),
+                1 - (PlayerController.warpCooldown / PlayerController.WARP_COOLDOWN_TIME)
                 );
         }
 

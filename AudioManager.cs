@@ -24,6 +24,7 @@ namespace MohawkGame2D
             sounds["PulseFire"] = Audio.LoadSound("../../../assets/audio/PulseFire.mp3");
             sounds["ShieldCharge"] = Audio.LoadSound("../../../assets/audio/ShieldCharge.mp3");
             sounds["RockExplosion"] = Audio.LoadSound("../../../assets/audio/RockExplosion.mp3");
+            sounds["Warp"] = Audio.LoadSound("../../../assets/audio/Warp.mp3");
 
             music["BattleMusic"] = Audio.LoadMusic("../../../assets/audio/BattleMusic.mp3");
         }

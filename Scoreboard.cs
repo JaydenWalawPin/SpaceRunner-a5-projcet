@@ -7,6 +7,7 @@ namespace MohawkGame2D
     {
         // VARIABLES
         public static int highestScore = 0;
+        public static int currentScore = 0;
 
         public static void DrawScoreboard()
         {
@@ -15,17 +16,21 @@ namespace MohawkGame2D
             int score = (int)(playerY / 10);
 
             // UPDATE HIGHEST SCORE
+            currentScore = score;
             if (score > highestScore)
             {
                 highestScore = score;
             }
 
             // DISPLAY SCOREBOARD
-            DrawScoreText("Score: " + highestScore.ToString("N0"), 30, new Vector2(20, 20));
+            DrawScoreText("Score: " + currentScore.ToString("N0"), 30, new Vector2(20, 20));
 
             DrawScoreText("Enemies Killed: " + EnemyManager.enemiesKilled, 20, new Vector2(20, 65));
 
             DrawScoreText("Enemies Remaining: " + EnemyManager.enemiesRemaining, 20, new Vector2(20, 95));
+
+            DrawScoreText("High Score: " + highestScore, 20, new Vector2(20, 125));
+
         }
 
         // DRAW TEXT WITH SHADOW

@@ -46,6 +46,11 @@ namespace MohawkGame2D
 
         public static float abilityDelay = 0f;
         public static float ABILITY_TIME = 4f;
+
+        public static float warpTimer = 0;
+        public static float warpCooldown = 0;
+        public static float WARP_TIME = 1;
+        public static float WARP_COOLDOWN_TIME = 10;
         //
 
         // DRAW PLAYER'S SPRITE
@@ -159,6 +164,7 @@ namespace MohawkGame2D
                     deathDelay = 0;
                     playerSpeed = 0;
                     playerRotation = 0;
+                    Scoreboard.currentScore = 0;
                     health = MAX_HEALTH;
 
                 }
@@ -226,6 +232,26 @@ namespace MohawkGame2D
             {
                 abilityDelay -= Time.DeltaTime;
             }
+
+            // WARP (SPEED BOOST)
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.LeftShift) && warpCooldown <= 0)
+            {
+                AudioManager.PlaySound("Warp");
+                warpTimer = WARP_TIME;
+                warpCooldown = WARP_COOLDOWN_TIME;
+                playerSpeed = MAX_SPEED * 2;
+            }
+            if (warpTimer > 0)
+            {
+                playerSpeed = MAX_SPEED * 2;
+                warpTimer -= Time.DeltaTime;
+            }
+            else if (playerSpeed > MAX_SPEED)
+            {
+                playerSpeed = MAX_SPEED;
+            }
+            if (warpCooldown > 0)
+                warpCooldown -= Time.DeltaTime;
 
         }
     }
