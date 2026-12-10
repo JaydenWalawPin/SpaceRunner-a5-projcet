@@ -40,7 +40,7 @@ public class Asteroid
         DrawAsteroid();
 
         // kill asteroid
-        if (health <= 0) { alive = false; }
+        if (health <= 0) { Destroy(); }  
 
         // rotation, constantly spinning
         rotation += rotationspeed;
@@ -55,15 +55,15 @@ public class Asteroid
 
     public void Destroy()
     {
-        AudioManager.PlaySound("LaserExplosion");
         alive = false;
         SpriteManager.DrawAnimation(
             spawnPosition,
-            SpriteManager.explosionPos,
-            SpriteManager.explosionSize,
-            SpriteManager.explosionRotation,
-            SpriteManager.explosionFrames,
-            SpriteManager.explosionSpeed
+            SpriteManager.brokeAsteriodPos,
+            SpriteManager.brokeAsteriodSize,
+            SpriteManager.brokeAsteriodRotation,
+            SpriteManager.brokeAsteriodFrames,
+            SpriteManager.brokeAsteriodSpeed
         );
+        AudioManager.PlaySound("RockExplosion");
     }
 }
