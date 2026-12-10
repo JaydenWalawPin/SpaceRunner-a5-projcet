@@ -9,7 +9,6 @@ namespace MohawkGame2D;
 public class Asteroid
 {
     // Variables
-
     public int rotation = 0;
     public float health = 100;
     public float speed = 100;
