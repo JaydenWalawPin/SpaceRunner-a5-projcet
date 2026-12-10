@@ -47,16 +47,16 @@ namespace MohawkGame2D
             }
 
             // // DEBUG // //
-            Text.Color = Color.Green;
-            Text.Size = 15;
-            Text.Draw($"Player World Position: {Math.Round(playerWorldPosition.X)}, {Math.Round(playerWorldPosition.Y)}", new Vector2(10, 10));
-            Text.Draw($"Player Rotation: {PlayerController.playerRotation}", new Vector2(10, 25));
-            Text.Draw($"Player Speed: {PlayerController.playerSpeed}", new Vector2(10, 40));
-            Text.Draw($"Player Screen Position: {PlayerController.PLAYER_CENTER}", new Vector2(10, 55));
-            Text.Draw($"Player Health: {PlayerController.health}", new Vector2(10, 70));
-            Text.Draw($"Enemies Remaining: {EnemyManager.enemiesRemaining}", new Vector2(10, 85));
-            Text.Draw($"Enemies Killed: {EnemyManager.enemiesKilled}", new Vector2(10, 100));
-            Text.Draw($"Wave: {EnemyManager.wave}", new Vector2(10, 115));
+            //Text.Color = Color.Green;
+            //Text.Size = 15;
+            //Text.Draw($"Player World Position: {Math.Round(playerWorldPosition.X)}, {Math.Round(playerWorldPosition.Y)}", new Vector2(10, 10));
+            //Text.Draw($"Player Rotation: {PlayerController.playerRotation}", new Vector2(10, 25));
+            //Text.Draw($"Player Speed: {PlayerController.playerSpeed}", new Vector2(10, 40));
+            //Text.Draw($"Player Screen Position: {PlayerController.PLAYER_CENTER}", new Vector2(10, 55));
+            //Text.Draw($"Player Health: {PlayerController.health}", new Vector2(10, 70));
+            //Text.Draw($"Enemies Remaining: {EnemyManager.enemiesRemaining}", new Vector2(10, 85));
+            //Text.Draw($"Enemies Killed: {EnemyManager.enemiesKilled}", new Vector2(10, 100));
+            //Text.Draw($"Wave: {EnemyManager.wave}", new Vector2(10, 115));
 
         }
 

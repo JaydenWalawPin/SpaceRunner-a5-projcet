@@ -71,7 +71,6 @@ namespace MohawkGame2D
         {
             // RANDOMIZE SHIP
             int randomNumber = Random.Integer(0, 10);
-            Console.WriteLine($"Ship {randomNumber}");
             if (randomNumber <= 5)
             {
                 enemyType = 0;

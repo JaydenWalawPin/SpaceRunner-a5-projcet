@@ -144,7 +144,6 @@ namespace MohawkGame2D
                 if (deathDelay == 0)
                 {
                     EnemyManager.ClearEnemies();
-                    Console.WriteLine("Clear");
                 }
 
                 // INCREASE TIME
