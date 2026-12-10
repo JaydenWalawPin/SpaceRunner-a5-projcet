@@ -13,8 +13,6 @@ namespace MohawkGame2D
         public static Vector2 playerScreenPosition = PlayerController.PLAYER_CENTER;
         public static Vector2 playerWorldPosition = Vector2.Zero;
 
-        // UPDATE
-
         // UPDATE PLAYER'S POSITION
         public static void Update()
         {
@@ -36,6 +34,9 @@ namespace MohawkGame2D
                     MathF.Sin(enemyRadians) * enemy.speed,
                     -MathF.Cos(enemyRadians) * enemy.speed
                 );
+
+                enemyVelocity += enemy.GetSeparation();
+
                 enemy.worldPosition += enemyVelocity * Time.DeltaTime;
             }
 
@@ -53,6 +54,9 @@ namespace MohawkGame2D
             Text.Draw($"Player Speed: {PlayerController.playerSpeed}", new Vector2(10, 40));
             Text.Draw($"Player Screen Position: {PlayerController.PLAYER_CENTER}", new Vector2(10, 55));
             Text.Draw($"Player Health: {PlayerController.health}", new Vector2(10, 70));
+            Text.Draw($"Enemies Remaining: {EnemyManager.enemiesRemaining}", new Vector2(10, 85));
+            Text.Draw($"Enemies Killed: {EnemyManager.enemiesKilled}", new Vector2(10, 100));
+            Text.Draw($"Wave: {EnemyManager.wave}", new Vector2(10, 115));
 
         }
 

@@ -2,7 +2,9 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.Linq;
 using System.Numerics;
+using System.Reflection.Metadata;
 using System.Text;
 
 namespace MohawkGame2D
@@ -15,10 +17,10 @@ namespace MohawkGame2D
 
         // SETTINGS
         public const float RADIUS = 40;
-        public const float MAX_SPEED = 200;
-        public const float TURN_SPEED = 1;
+        public const float MAX_SPEED = 125;
+        public const float TURN_SPEED = 1.1f;
         public const float ACCELERATION_SPEED = 1;
-        public static int MAX_HEALTH = 100;
+        public static int MAX_HEALTH = 200;
 
         // VARIABLES
         public static int health = MAX_HEALTH;
@@ -28,11 +30,30 @@ namespace MohawkGame2D
         public static float playerSpeed = 0;
         public static float playerRotation = 0;
         public static Vector2 playerDirection = Vector2.Zero;
+        
+        public static float deathDelay = 0;
+        public static float deathDelayTime = 2;
+
+        public static int exhaustFrame = 0;
+        public static float exhaustTime = 0f;
+
+        public static bool shieldActive = false;
+        public static float shieldTimer = 0;
+        public static float shieldCooldown = 0;
+        public static float SHIELD_TIME = 2;
+        public static float SHIELD_COOLDOWN_TIME = 8;
+
+        public static float abilityDelay = 0f;
+        public static float ABILITY_TIME = 4f;
         //
 
         // DRAW PLAYER'S SPRITE
         private static void DrawPlayer()
         {
+            // DON'T DRAW IF DEAD
+            if (health <= 0)
+                return;
+
             // DRAW PLAYER'S SPRITE
             Graphics.Tint = Color.White;
 
@@ -56,6 +77,18 @@ namespace MohawkGame2D
               SpriteManager.playerTurretSize,
               SpriteManager.playerTurretRotation
              );
+
+            if (shieldActive)
+            {
+                Graphics.Rotation = playerRotation;
+                Graphics.DrawSubset(
+                  SpriteManager.testSpriteSheet,
+                  PLAYER_CENTER,
+                  SpriteManager.shieldPos,
+                  SpriteManager.shieldSize,
+                  SpriteManager.shieldRotation
+                 );
+            }
         }
 
         // SETUP
@@ -84,13 +117,13 @@ namespace MohawkGame2D
             {
                 if (playerRotation < 0)
                     playerRotation = 360;
-                playerRotation -= TURN_SPEED;
+                playerRotation -= TURN_SPEED + (1 - (playerSpeed / MAX_SPEED));
             }
             else if (keyboardInputRight) // TURN RIGHT
             {
                 if (playerRotation >= 360)
                     playerRotation = 0;
-                playerRotation += TURN_SPEED;
+                playerRotation += TURN_SPEED + (1 - (playerSpeed / MAX_SPEED));
             }
 
             // ACCELERATION
@@ -98,11 +131,101 @@ namespace MohawkGame2D
             {
                 playerSpeed += playerSpeed < MAX_SPEED ? ACCELERATION_SPEED : 0;
             }
-            else if (keyboardInputDown) // DECREASE SPEED
+            else // if (keyboardInputDown) // DECREASE SPEED
             {
                 playerSpeed -= playerSpeed > 0 ? ACCELERATION_SPEED : 0;
             }
- 
+
+
+            // WHEN THE PLAYER DIES RESET THE GAME
+            if (health <= 0)
+            {
+                // INITIAL EXPLOSION
+                if (deathDelay == 0)
+                {
+                    EnemyManager.ClearEnemies();
+                    Console.WriteLine("Clear");
+                }
+
+                // INCREASE TIME
+                if (deathDelay < deathDelayTime)
+                {
+                    deathDelay += Time.DeltaTime;
+                }
+                else if (health <= 0 && deathDelay >= deathDelayTime)
+                {
+                    // RESET GAME
+                    WorldPositionManager.playerWorldPosition = Vector2.Zero;
+                    deathDelay = 0;
+                    playerSpeed = 0;
+                    playerRotation = 0;
+                    health = MAX_HEALTH;
+
+                }
+            }
+
+            // EXHAUST SPRITE
+            exhaustTime += Time.DeltaTime;
+
+            if (exhaustTime >= SpriteManager.exhaustSpeed)
+            {
+                if (exhaustFrame >= SpriteManager.exhaustFrames - 1)
+                    exhaustFrame = 0;
+                else
+                    exhaustFrame++;
+
+                exhaustTime = 0;
+            }
+
+            // DRAW EXHAUST
+            if (playerSpeed > MAX_SPEED * 0.25 && health > 0)
+            { 
+                Graphics.Tint = Color.White;
+                Graphics.Rotation = playerRotation;
+                
+                Graphics.DrawSubset(
+                  SpriteManager.testSpriteSheet,
+                  PLAYER_CENTER,
+                  SpriteManager.exhaustPos + new Vector2(100 * exhaustFrame, 0),
+                  SpriteManager.exhaustSize,
+                  SpriteManager.exhaustRotation
+                 );
+            }
+
+            // SHIELD
+            if(Input.IsKeyboardKeyPressed(KeyboardKey.Q) && shieldActive == false && shieldCooldown <= 0)
+            {
+                AudioManager.PlaySound("ShieldCharge");
+                shieldActive = true;
+                shieldTimer = SHIELD_TIME;
+                shieldCooldown = SHIELD_COOLDOWN_TIME;
+            }
+            if (shieldTimer > 0)
+            {
+                shieldTimer -= Time.DeltaTime;
+            }
+            else
+            {
+                shieldActive = false;
+            }
+            if (shieldCooldown > 0)
+                shieldCooldown -= Time.DeltaTime;
+
+            // SPECIAL ABILITY
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.E) && abilityDelay <= 0)
+            {
+                LaserManager.SpawnLaser(
+                     WorldPositionManager.GetWorldPosition(PlayerController.PLAYER_CENTER),
+                     WorldPositionManager.GetWorldPosition(Input.GetMousePosition()),
+                     "player",
+                     "pulse"
+                );
+                abilityDelay = ABILITY_TIME;
+            }
+            if (abilityDelay > 0)
+            {
+                abilityDelay -= Time.DeltaTime;
+            }
 
         }
     }

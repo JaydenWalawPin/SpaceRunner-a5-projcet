@@ -18,11 +18,13 @@ namespace MohawkGame2D
             Window.ClearBackground(backgroundColor);
 
             // SCRIPT SETUP
+            
             SpriteManager.Setup();
             PlayerController.Setup();
 
             EnemyManager.SpawnEnemy();
-
+            AudioManager.LoadSounds();
+            AudioManager.PlayMusic("BattleMusic");
         }
 
         public void Update()
@@ -36,6 +38,8 @@ namespace MohawkGame2D
             WorldPositionManager.Update();
             LaserManager.Update();
             SpriteManager.Update();
+            PlayerStats.Update();
+            
 
             //////////////
             // EAXMPLES //
@@ -59,6 +63,18 @@ namespace MohawkGame2D
               SpriteManager.asteroidSize,
               SpriteManager.asteroidRotation
              );
+
+            //// PLAYER TEST /////
+            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+            {
+                LaserManager.SpawnLaser(
+                    WorldPositionManager.GetWorldPosition(PlayerController.PLAYER_CENTER), 
+                    WorldPositionManager.GetWorldPosition(Input.GetMousePosition()), 
+                    "player",
+                    "laser"
+                    );
+            }
+
         }
     }
 

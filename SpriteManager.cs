@@ -33,15 +33,33 @@ namespace MohawkGame2D
         public static Vector2 laserSize = new Vector2(100f, 100f);
         public static Vector2 laserRotation = new Vector2(50f, 50f);
 
+        public static Vector2 pulsePos = new Vector2(400f, 200f);
+        public static Vector2 pulseSize = new Vector2(100f, 100f);
+        public static Vector2 pulseRotation = new Vector2(50f, 50f);
+
         public static Vector2 asteroidPos = new Vector2(500f, 0f);
         public static Vector2 asteroidSize = new Vector2(100f, 100f);
         public static Vector2 asteroidRotation = new Vector2(50f, 50f);
 
+        public static Vector2 shieldPos = new Vector2(500f, 100f);
+        public static Vector2 shieldSize = new Vector2(100f, 100f);
+        public static Vector2 shieldRotation = new Vector2(50f, 50f);
+
         public static Vector2 explosionPos = new Vector2(0f, 200f);
         public static Vector2 explosionSize = new Vector2(100f, 100f);
         public static Vector2 explosionRotation = new Vector2(50f, 50f);
-        public static int explosionFrames = 4;
-        public static float explosionSpeed = 0.1f;
+        public static int explosionFrames = 4; // Amount of sprites in sequence
+        public static float explosionSpeed = 0.1f; // Time each sprite is shown for 
+
+        public static Vector2 starPos = new Vector2(400f, 100f);
+        public static Vector2 starSize = new Vector2(100f, 100f);
+        public static Vector2 starRotation = new Vector2(50f, 50f);
+
+        public static Vector2 exhaustPos = new Vector2(0f, 300f);
+        public static Vector2 exhaustSize = new Vector2(100f, 100f);
+        public static Vector2 exhaustRotation = new Vector2(50f, 50f);
+        public static int exhaustFrames = 4; // Amount of sprites in sequence
+        public static float exhaustSpeed = 0.1f; // Time each sprite is shown for 
 
         // LISTS
         public static List<(
@@ -96,15 +114,12 @@ namespace MohawkGame2D
                 anim.delayTime += Time.DeltaTime;
 
                 // Remove the animation if animation is done
-                Console.WriteLine(anim.delayTime);
                 if (anim.currentFrame >= (anim.frames - 1) && anim.delayTime >= anim.speed)
                 {
                     animations.RemoveAt(i);
                     i--; // Adjust index after removal
                     continue;
                 }
-
-                Console.WriteLine($"Animation {i} is now at frame {anim.currentFrame}");
 
                 // Add frame every iteration
                 if (anim.delayTime >= anim.speed)

@@ -13,7 +13,7 @@ namespace MohawkGame2D
     internal class Laser
     {
         // SETTINGS
-        public int DAMAGE = 50;
+        public int DAMAGE = 25;
         public int BLAST_RADIUS = 100;
         public int SPEED = 400;
         public int MAX_LIFETIME = 3;
@@ -24,6 +24,7 @@ namespace MohawkGame2D
         public float rotation = 0;
         public Vector2 worldPosition = Vector2.Zero;
         public string team = "player";
+        public Vector2 laserPos;
 
         // STATES
         public bool alive = true;
@@ -38,16 +39,36 @@ namespace MohawkGame2D
             Graphics.DrawSubset(
               SpriteManager.testSpriteSheet,
               WorldPositionManager.GetScreenPosition(worldPosition),
-              SpriteManager.laserPos,
+              laserPos,
               SpriteManager.laserSize,
               SpriteManager.laserRotation
              );
         }
 
         // SETUP
-        public void New(Vector2 spawnWorldPosition, Vector2 goalWorldPosition, string laserTeam)
+        public void New(Vector2 spawnWorldPosition, Vector2 goalWorldPosition, string laserTeam, string laserType)
         {
+            // Team
             team = laserTeam;
+
+            // Sound
+            if (laserType == "pulse")
+            {
+                AudioManager.PlaySound("PulseFire");
+                laserPos = SpriteManager.pulsePos;
+                DAMAGE = 100;
+                SPEED = (int)(SPEED * 0.8);
+            }
+            else if (laserType == "laser" && team == "enemy")
+            {
+                AudioManager.PlaySound("EnemyLaserFire");
+                laserPos = SpriteManager.laserPos;
+            }
+            else if(team == "player")
+                        {
+                AudioManager.PlaySound("LaserFire");
+                laserPos = SpriteManager.laserPos;
+            }
 
             //spawnPosition = WorldPositionManager.GetWorldPosition(spawnPosition);
             //goalPosition = WorldPositionManager.GetWorldPosition(goalPosition);
@@ -59,6 +80,7 @@ namespace MohawkGame2D
             rotation = degrees;
 
             worldPosition = spawnWorldPosition;
+
         }
 
         // UPDATE
@@ -79,6 +101,9 @@ namespace MohawkGame2D
                 if (Vector2.Distance(worldPosition, WorldPositionManager.playerWorldPosition) < PlayerController.RADIUS)
                 {
                     // damage player
+                    if (PlayerController.shieldActive == false)
+                        PlayerController.health -= DAMAGE;
+
                     Destroy();
                 }
             }
@@ -99,6 +124,7 @@ namespace MohawkGame2D
         // DESTROY BULLET 
         public void Destroy()
         {
+            AudioManager.PlaySound("LaserExplosion");
             alive = false;
             SpriteManager.DrawAnimation(
                 worldPosition,

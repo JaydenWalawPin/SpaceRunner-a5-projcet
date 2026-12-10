@@ -12,17 +12,17 @@ namespace MohawkGame2D
         public static List<Laser> lasers = new List<Laser>();
 
         // CREATE A NEW PROJECTILE
-        public static void Create(Vector2 spawnPosition, Vector2 goalPosition, string team)
+        public static void Create(Vector2 spawnPosition, Vector2 goalPosition, string team, string laserType)
         {
             Laser laser = new Laser();
-            laser.New(spawnPosition, goalPosition, team);
+            laser.New(spawnPosition, goalPosition, team, laserType);
             lasers.Add(laser);
         }
 
         // SPAWN PROJECTILE
-        public static void SpawnLaser(Vector2 spawnPosition, Vector2 goalPosition, string team)
+        public static void SpawnLaser(Vector2 spawnPosition, Vector2 goalPosition, string team, string laserType)
         {
-            Create(spawnPosition, goalPosition, team);
+            Create(spawnPosition, goalPosition, team, laserType);
         }
 
 

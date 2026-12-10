@@ -3,16 +3,21 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Text;
+using Raylib_cs;
 
 namespace MohawkGame2D
 {
     internal static class EnemyManager
     {
         // SETTINGS
-        private const int SPAWN_MARGIN = 5;
+        private const int SPAWN_MARGIN = 100;
         // VARIABLES
         public static int enemiesRemaining = 0;
         public static int enemiesKilled = 0;
+
+        public static int enemiesPerWave = 1;
+        public static int wave = 1;
+
         // LIST
         public static List<Enemy> enemies = new List<Enemy>();
 
@@ -33,6 +38,7 @@ namespace MohawkGame2D
 
         public static void Update()
         {
+            // UPDATE ENEMIES
             foreach (Enemy enemy in enemies.ToList())
             {
                 enemy.Update();
@@ -40,9 +46,40 @@ namespace MohawkGame2D
                 if (!enemy.alive)
                 {
                     enemies.Remove(enemy);
-                    enemiesKilled++;
-                    enemiesRemaining--;
+                    if (PlayerController.health > 0)
+                    {
+                        enemiesKilled++;
+                        enemiesRemaining--;
+                    }
                 }
+            }
+
+            // UPDATE WAVE
+ 
+            if (enemiesRemaining <= 0 && PlayerController.health > 0)
+            {
+                wave++;
+                enemiesPerWave++;
+                for (int i = 0; i < enemiesPerWave; i++)
+                {
+                    SpawnEnemy();
+                }
+            }
+        }
+
+        // CLEAR ALL ENEMIES
+        public static void ClearEnemies()
+        {
+            // RESET STATS
+            enemiesRemaining = 0;
+            wave = 0;
+            enemiesKilled = 0;
+            enemiesPerWave = 0;
+
+            // KILL ALL ENEMIES
+            foreach (Enemy enemy in enemies.ToList())
+            {
+                enemy.health = 0;
             }
         }
 
@@ -51,14 +88,13 @@ namespace MohawkGame2D
         {
             Vector2 spawnPosition = Vector2.Zero;
 
-            int xVal = Random.CoinFlip() == true ? 1 : -1;
-            int yVal = Random.CoinFlip() == true ? 1 : -1;
+            int xCoordinate = Random.Integer(-SPAWN_MARGIN, Window.Width + SPAWN_MARGIN);
+            int yCoordinate = Random.Integer(Window.Height + SPAWN_MARGIN/2, Window.Height + SPAWN_MARGIN);
 
-            int xCoordinate = Random.Integer(0, Window.Width);
-            int yCoordinate = Random.Integer(0, Window.Height / 3);
+            spawnPosition.X = xCoordinate;
+            spawnPosition.Y = yCoordinate;
 
-            spawnPosition.X = (xCoordinate * xVal) - SPAWN_MARGIN;
-            spawnPosition.Y = (yCoordinate * yVal) - (SPAWN_MARGIN * yVal);
+            spawnPosition = WorldPositionManager.playerWorldPosition - spawnPosition;
 
             return spawnPosition;
         }
