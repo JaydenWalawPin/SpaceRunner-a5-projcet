@@ -78,6 +78,7 @@ namespace MohawkGame2D
         public static void Setup()
         {
             testSpriteSheet = Graphics.LoadTexture("../../../assets/graphics/PlaceholderSpaceshipSprite.png");
+            asteroids = Graphics.LoadTexture("../../../assets/graphics/asteroidsprite.png");
         }
 
         // DRAW AN ANIMATION
