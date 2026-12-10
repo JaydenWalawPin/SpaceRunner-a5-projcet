@@ -10,7 +10,7 @@ namespace MohawkGame2D;
 public class AsteroidManager
 {
     // Spawn
-    private const int SpawnAmount = 100;
+    private const int SpawnAmount = 200;
     // vars
     public static int AsteroidsLeft = 0;
     public static int AsteroidsDestroyed = 0;
@@ -53,7 +53,7 @@ public class AsteroidManager
     // asteroid spawn location
     public static Vector2 GetRandomSpawnPosition()
     {
-        Vector2 SpawnPosition = new Vector2(Random.Float(0, 1000), Random.Float(1000, -5000));
+        Vector2 SpawnPosition = new Vector2(Random.Float(-1000, 1000), Random.Float(1000, -10000));
         return SpawnPosition;
     }
 }

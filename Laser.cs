@@ -94,8 +94,19 @@ namespace MohawkGame2D
                 Destroy();
             }   
             lifetime += Time.DeltaTime;
-        
+
             // DETECT IF BULLET TOUCHED SOMETHING
+            
+            foreach (Asteroid asteroid in AsteroidManager.asteroids)
+            {
+                if (Vector2.Distance(worldPosition, asteroid.spawnPosition) < asteroid.radius)
+                {
+                    asteroid.health -= DAMAGE;
+                    Destroy();
+                    break;
+                }
+            }
+
             if (team == "enemy")
             {
                 if (Vector2.Distance(worldPosition, WorldPositionManager.playerWorldPosition) < PlayerController.RADIUS)
