@@ -61,6 +61,12 @@ namespace MohawkGame2D
         public static int exhaustFrames = 4; // Amount of sprites in sequence
         public static float exhaustSpeed = 0.1f; // Time each sprite is shown for 
 
+        public static Vector2 brokeAsteriodPos = new Vector2(400f, 300f);
+        public static Vector2 brokeAsteriodSize = new Vector2(100f, 100f);
+        public static Vector2 brokeAsteriodRotation = new Vector2(50f, 50f);
+        public static int brokeAsteriodFrames = 2; // Amount of sprites in sequence
+        public static float brokeAsteriodSpeed = 0.1f; // Time each sprite is shown for 
+
         // LISTS
         public static List<(
             Vector2 position,
