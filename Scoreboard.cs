@@ -11,7 +11,7 @@ namespace MohawkGame2D
         public static void DrawScoreboard()
         {
             // CALCULATE SCORE
-            float playerY = WorldPositionManager.playerWorldPosition.Y;
+            float playerY = -WorldPositionManager.playerWorldPosition.Y;
             int score = (int)(playerY / 10);
 
             // UPDATE HIGHEST SCORE

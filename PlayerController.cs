@@ -21,6 +21,7 @@ namespace MohawkGame2D
         public const float TURN_SPEED = 1.1f;
         public const float ACCELERATION_SPEED = 1;
         public static int MAX_HEALTH = 200;
+        public static float FIRERATE = 0.3f;
 
         // VARIABLES
         public static int health = MAX_HEALTH;

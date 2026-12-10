@@ -69,8 +69,9 @@ namespace MohawkGame2D
              );
 
             //// PLAYER TEST /////
-            if (Input.IsKeyboardKeyPressed(KeyboardKey.Space))
+            if ((Input.IsKeyboardKeyDown(KeyboardKey.Space) || Input.IsMouseButtonDown(MouseButton.Left)) && PlayerController.firerate <= 0)
             {
+                PlayerController.firerate = PlayerController.FIRERATE;
                 LaserManager.SpawnLaser(
                     WorldPositionManager.GetWorldPosition(PlayerController.PLAYER_CENTER), 
                     WorldPositionManager.GetWorldPosition(Input.GetMousePosition()), 
@@ -78,6 +79,7 @@ namespace MohawkGame2D
                     "laser"
                     );
             }
+            PlayerController.firerate -= Time.DeltaTime;
 
         }
     }
