@@ -22,6 +22,7 @@ namespace MohawkGame2D
             PlayerController.Setup();
 
             EnemyManager.SpawnEnemy();
+            AsteroidManager.SpawnAsteroid();
 
         }
 
@@ -34,6 +35,7 @@ namespace MohawkGame2D
             EnemyManager.Update();
             PlayerController.Update();
             WorldPositionManager.Update();
+            AsteroidManager.Update();
 
             //////////////
             // EAXMPLES //
