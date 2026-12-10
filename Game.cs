@@ -22,6 +22,7 @@ namespace MohawkGame2D
             SpriteManager.Setup();
             PlayerController.Setup();
 
+            AsteroidManager.SpawnAsteroid();
             EnemyManager.SpawnEnemy();
             AudioManager.LoadSounds();
             AudioManager.PlayMusic("BattleMusic");
@@ -33,13 +34,16 @@ namespace MohawkGame2D
             Window.ClearBackground(backgroundColor);
 
             // SCRIPT UPDATE
+            AsteroidManager.Update();
             EnemyManager.Update();
             PlayerController.Update();
             WorldPositionManager.Update();
             LaserManager.Update();
             SpriteManager.Update();
             PlayerStats.Update();
-            
+
+            // SCOREBOARD
+            Scoreboard.DrawScoreboard();
 
             //////////////
             // EAXMPLES //

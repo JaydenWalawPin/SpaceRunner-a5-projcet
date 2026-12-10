@@ -13,23 +13,20 @@ public class Asteroid
     public float health = 100;
     public float speed = 100;
 
-    public Vector2 worldPosition = Vector2.Zero;
-    public Vector2 screenPosition = Vector2.Zero;
+    public Vector2 spawnPosition = Vector2.Zero;
 
     // State
 
     public bool alive = true;
     public void DrawAsteroid()
     {
-        worldPosition = WorldPositionManager.GetWorldPosition(screenPosition);
-
         Graphics.Rotation = rotation;
         Graphics.Tint = Color.White;
 
-        // Asteroid (currently a turret because no sprite)
+        // Asteroid
         Graphics.DrawSubset(
-          SpriteManager.asteroids,
-          worldPosition,
+          SpriteManager.testSpriteSheet,
+          WorldPositionManager.GetScreenPosition(spawnPosition),
           SpriteManager.asteroidPos,
           SpriteManager.asteroidSize,
           SpriteManager.asteroidRotation
@@ -50,7 +47,6 @@ public class Asteroid
 
     public void New(Vector2 spawnScreenPosition)
     {
-        screenPosition = spawnScreenPosition;
-        worldPosition = WorldPositionManager.GetWorldPosition(spawnScreenPosition);
+        spawnPosition= spawnScreenPosition;
     }
 }
