@@ -16,7 +16,10 @@ namespace MohawkGame2D
             int score = (int)(playerY / 10);
 
             // UPDATE HIGHEST SCORE
-            currentScore = score;
+            if (score > currentScore)
+            {
+                currentScore = score;
+            }
             if (score > highestScore)
             {
                 highestScore = score;
