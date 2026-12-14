@@ -106,6 +106,13 @@ namespace MohawkGame2D
         // UPDATE
         public static void Update()
         {
+            Vector2 turretPosition = PLAYER_CENTER + SpriteManager.playerTurretRotation;
+            Vector2 directionToMouse = Input.GetMousePosition() - turretPosition;
+            if (directionToMouse.LengthSquared() > 0)
+            {
+                float radians = MathF.Atan2(directionToMouse.X, -directionToMouse.Y);
+                turretRotation = (radians * (180f / MathF.PI) + 360f) % 360f;
+            }
 
             // SPRITE
             DrawPlayer();
