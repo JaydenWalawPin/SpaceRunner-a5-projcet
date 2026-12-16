@@ -31,6 +31,19 @@ namespace MohawkGame2D
         public static float playerSpeed = 0;
         public static float playerRotation = 0;
         public static Vector2 playerDirection = Vector2.Zero;
+        private static readonly List<Pellet> pellets = new List<Pellet>();
+
+        private sealed class Pellet
+        {
+            public Vector2 position;
+            public Vector2 velocity;
+
+            public Pellet(Vector2 position, Vector2 velocity)
+            {
+                this.position = position;
+                this.velocity = velocity;
+            }
+        }
         
         public static float deathDelay = 0;
         public static float deathDelayTime = 2;
@@ -52,6 +65,26 @@ namespace MohawkGame2D
         public static float WARP_TIME = 1;
         public static float WARP_COOLDOWN_TIME = 10;
         //
+
+        public static float deathDelay = 0;
+        public static float deathDelayTime = 2;
+
+        public static int exhaustFrame = 0;
+        public static float exhaustTime = 0f;
+
+        public static bool shieldActive = false;
+        public static float shieldTimer = 0;
+        public static float shieldCooldown = 0;
+        public static float SHIELD_TIME = 2;
+        public static float SHIELD_COOLDOWN_TIME = 8;
+
+        public static float abilityDelay = 0f;
+        public static float ABILITY_TIME = 4f;
+
+        public static float warpTimer = 0;
+        public static float warpCooldown = 0;
+        public static float WARP_TIME = 1;
+        public static float WARP_COOLDOWN_TIME = 10;
 
         // DRAW PLAYER'S SPRITE
         private static void DrawPlayer()
@@ -90,6 +123,13 @@ namespace MohawkGame2D
                 Graphics.DrawSubset(
                   SpriteManager.testSpriteSheet,
                   PLAYER_CENTER,
+            // TURRET AIMING
+            Vector2 directionToMouse = Input.GetMousePosition() - PLAYER_CENTER;
+            if (directionToMouse.LengthSquared() > 0)
+            {
+                float radians = MathF.Atan2(directionToMouse.X, -directionToMouse.Y);
+                turretRotation = (radians * (180f / MathF.PI) + 360f) % 360f;
+            }
                   SpriteManager.shieldPos,
                   SpriteManager.shieldSize,
                   SpriteManager.shieldRotation
