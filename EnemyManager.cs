@@ -50,6 +50,7 @@ namespace MohawkGame2D
                     {
                         enemiesKilled++;
                         enemiesRemaining--;
+                        Scoreboard.currentScore += 10;
                     }
                 }
             }
