@@ -13,7 +13,7 @@ Move through space and dash around to navigate. Shoot and bomb enemies to destro
 - Q - Shield
 - E - Bomb
 
-Tip: you can hold Space or Right Click for continuous shooting!
+Tip: you can hold Space or Left Click for continuous shooting!
 
 #
 
