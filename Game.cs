@@ -53,7 +53,24 @@ namespace MohawkGame2D
             AsteroidManager.Update();
             EnemyManager.Update();
             PlayerController.Update();
+            LaserManager.Update();
+            SpriteManager.Update();
             WorldPositionManager.Update();
+            PlayerStats.Update();
+            Scoreboard.DrawScoreboard();
+
+            //// PLAYER TEST /////
+            if ((Input.IsKeyboardKeyDown(KeyboardKey.Space) || Input.IsMouseButtonDown(MouseButton.Left)) && PlayerController.firerate <= 0)
+            {
+                PlayerController.firerate = PlayerController.FIRERATE;
+                LaserManager.SpawnLaser(
+                    WorldPositionManager.GetWorldPosition(PlayerController.PLAYER_CENTER),
+                    WorldPositionManager.GetWorldPosition(Input.GetMousePosition()),
+                    "player",
+                    "laser"
+                    );
+            }
+            PlayerController.firerate -= Time.DeltaTime;
         }
 
         private void DrawStarfield()
@@ -66,9 +83,6 @@ namespace MohawkGame2D
                 -MathF.Sin(playerRadians),
                 MathF.Cos(playerRadians)) * PlayerController.playerSpeed;
             float deltaTime = Time.DeltaTime;
-            LaserManager.Update();
-            SpriteManager.Update();
-            PlayerStats.Update();
 
             for (int i = 0; i < STAR_COUNT; i++)
             {
@@ -82,7 +96,8 @@ namespace MohawkGame2D
                 Draw.Circle(stars[i], starSizes[i]);
             }
             // SCOREBOARD
-            Scoreboard.DrawScoreboard();
+            
+            
 
             //////////////
             // EAXMPLES //
@@ -91,11 +106,11 @@ namespace MohawkGame2D
             //Vector2 objectPosition = new Vector2(300, 300);
             //Draw.Circle(WorldPositionManager.GetScreenPosition(objectPosition), 20);
 
-            Draw.SetFillColor(previousFillColor);
-            Draw.SetLineColor(previousLineColor);
+        //    Draw.SetFillColor(previousFillColor);
+        //    Draw.SetLineColor(previousLineColor);
         }
-            Draw.SetFillColor(255, 0, 255);
-            Draw.Circle(WorldPositionManager.GetScreenPosition(Vector2.Zero), 20);
+        //    Draw.SetFillColor(new Color(255, 0, 255));
+        //    Draw.Circle(WorldPositionManager.GetScreenPosition(Vector2.Zero), 20);
 
         private static float WrapCoordinate(float coordinate, float dimension)
         {
@@ -111,22 +126,10 @@ namespace MohawkGame2D
             //  SpriteManager.asteroidPos,
             //  SpriteManager.asteroidSize,
             //  SpriteManager.asteroidRotation
-            // );
-
-            //// PLAYER TEST /////
-            if ((Input.IsKeyboardKeyDown(KeyboardKey.Space) || Input.IsMouseButtonDown(MouseButton.Left)) && PlayerController.firerate <= 0)
-            {
-                PlayerController.firerate = PlayerController.FIRERATE;
-                LaserManager.SpawnLaser(
-                    WorldPositionManager.GetWorldPosition(PlayerController.PLAYER_CENTER), 
-                    WorldPositionManager.GetWorldPosition(Input.GetMousePosition()), 
-                    "player",
-                    "laser"
-                    );
-            }
-            PlayerController.firerate -= Time.DeltaTime;
+            // 
 
         }
+
     }
 
 }
